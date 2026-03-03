@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Doctor;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class UserController extends Controller
+{
+    public function Dashboard()
+    {
+
+        if (Auth::check() && Auth::user()->user_type === 'user') {
+            return view('dashboard');
+        } else if(Auth::check() && Auth::user()->user_type === 'admin'){
+            return view('admin.dashboard');
+        } else {
+            return redirect('/');
+        }
+    }
+
+    public function Index()
+    {
+        $doctors = Doctor::all();
+        return view('index',compact('doctors'));
+    }
+
+    public function Alldoctors()
+    {
+        $doctors = Doctor::all();
+        return view('doctors',compact('doctors'));
+    }
+
+}
